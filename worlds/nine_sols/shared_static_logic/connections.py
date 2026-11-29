@@ -2690,7 +2690,6 @@ connections_data = [
     { "from": "ED (Passages) - Tianshou Arena", "to": "ED (Passages) - Upper Elevator", "requires": [
         { "item": "Cloud Leap" }, { "item": "Grapple" } # after defeating Tianshou
     ] },
-    { "from": "ED (Passages) - Upper Elevator", "to": "ED (Passages) - Tianshou Arena", "requires": [] }, # fall down
     { "from": "ED (Passages) - Upper Elevator", "to": "ED (Passages) - Upper Right Exit", "requires": [] }, # one-way door
     # in most speedruns, the rope storage setup known as "miner skip" is all about teleporting past ^this door
     { "from": "ED (Passages) - Upper Right Exit", "to": "ED (Passages) - Laser Gauntlet", "requires": [ { "item": "Tai-Chi Kick" } ] },
