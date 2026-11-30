@@ -125,15 +125,15 @@ class OuterWildsWorld(World):
 
         if self.options.goal == Goal.option_song_of_the_universe:
             max_friends = sum([
-                self.options.enable_eote_dlc,
-                self.options.enable_hn1_mod,
-                self.options.enable_outsider_mod,
-                self.options.enable_ac_mod,
-                self.options.enable_hn2_mod,
-                self.options.enable_fq_mod,
-                self.options.enable_fc_mod,
-                self.options.enable_eh_mod,
-                self.options.enable_hs_mod,
+                self.options.enable_eote_dlc.value,
+                self.options.enable_hn1_mod.value,
+                self.options.enable_outsider_mod.value,
+                self.options.enable_ac_mod.value,
+                self.options.enable_hn2_mod.value,
+                self.options.enable_fq_mod.value,
+                self.options.enable_fc_mod.value,
+                self.options.enable_eh_mod.value,
+                self.options.enable_hs_mod.value,
             ], 1) # Solanum always counts
             if self.options.required_friends > max_friends:
                 raise OptionError(f'Incompatible options: required_friends is ({self.options.required_friends}), but the other options only make {max_friends} available')
@@ -188,15 +188,15 @@ class OuterWildsWorld(World):
         if self.options.early_key_item:
             relevant_translator = "Translator"
             if self.options.split_translator:
-                if self.options.spawn == Spawn.option_hourglass_twins:
+                if self.options.spawn.value == Spawn.option_hourglass_twins:
                     relevant_translator = "Translator (Hourglass Twins)"
-                elif self.options.spawn == Spawn.option_timber_hearth:
+                elif self.options.spawn.value == Spawn.option_timber_hearth:
                     relevant_translator = "Translator (Timber Hearth)"
-                elif self.options.spawn == Spawn.option_brittle_hollow:
+                elif self.options.spawn.value == Spawn.option_brittle_hollow:
                     relevant_translator = "Translator (Brittle Hollow)"
-                elif self.options.spawn == Spawn.option_giants_deep:
+                elif self.options.spawn.value == Spawn.option_giants_deep:
                     relevant_translator = "Translator (Giant's Deep)"
-                elif self.options.spawn == Spawn.option_deep_bramble:
+                elif self.options.spawn.value == Spawn.option_deep_bramble:
                     relevant_translator = "Translator (Deep Bramble)"
                 else:
                     relevant_translator = None
@@ -211,9 +211,9 @@ class OuterWildsWorld(World):
                 if relevant_translator is not None:
                     relevant_items.append(relevant_translator)
 
-                if self.options.spawn == Spawn.option_stranger:
+                if self.options.spawn.value == Spawn.option_stranger:
                     relevant_items.append("Stranger Light Modulator")
-                elif self.options.spawn == Spawn.option_deep_bramble:
+                elif self.options.spawn.value == Spawn.option_deep_bramble:
                     relevant_items.append("Signalscope")
                 else:
                     relevant_items.append("Nomai Warp Codes")
