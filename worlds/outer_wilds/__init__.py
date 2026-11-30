@@ -185,7 +185,8 @@ class OuterWildsWorld(World):
         self.db_layout = generate_random_db_layout(self.random, db_option) \
             if db_option != RandomizeDarkBrambleLayout.option_false else "vanilla"
 
-        if self.options.early_key_item:
+        # EKI is a no-op on vanilla spawn since Launch Codes will be locked to Hornfels anyway
+        if self.options.early_key_item and self.options.spawn.value != Spawn.option_vanilla:
             relevant_translator = "Translator"
             if self.options.split_translator:
                 if self.options.spawn.value == Spawn.option_hourglass_twins:

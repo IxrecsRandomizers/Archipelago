@@ -242,6 +242,7 @@ class EarlyKeyItem(Choice):
     Nomai Warp Codes are relevant if `spawn` is any vanilla system planet with a warp platform.
     Stranger Light Modulator is only relevant if `spawn` is `stranger`.
     Signalscope is only relevant if `spawn` is `deep_bramble`.
+    For `spawn: vanilla`, `any` will do nothing since Launch Codes is locked to Hornfels anyway.
 
     Recommended for games with non-vanilla spawns, especially async games.
     In addition, without this AP seems to almost always put Launch Codes in sphere 1, so `any` also helps increase variety.
