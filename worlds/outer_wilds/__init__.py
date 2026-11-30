@@ -99,8 +99,17 @@ class OuterWildsWorld(World):
             self.options.enable_hs_mod = EnableHeliostudyMod(0)
 
         if self.options.spawn == Spawn.option_random_non_vanilla:
-            max_spawn = Spawn.option_stranger if self.options.enable_eote_dlc else Spawn.option_giants_deep
-            self.options.spawn = Spawn(self.random.choice(range(Spawn.option_hourglass_twins, max_spawn + 1)))
+            possible_spawns = [
+                Spawn.option_hourglass_twins,
+                Spawn.option_timber_hearth,
+                Spawn.option_brittle_hollow,
+                Spawn.option_giants_deep,
+            ]
+            if self.options.enable_eote_dlc:
+                possible_spawns.append(Spawn.option_stranger)
+            if self.options.enable_fc_mod:
+                possible_spawns.append(Spawn.option_deep_bramble)
+            self.options.spawn = Spawn(self.random.choice(possible_spawns))
 
         # validate options
         if not self.options.enable_eote_dlc:
