@@ -236,8 +236,8 @@ class Spawn(Choice):
 
 class EarlyKeyItem(Choice):
     """
-    Ensure that one of Translator, Nomai Warp Codes, Launch Codes, Stranger Light Modulator or Interstellar Warp Drive
-    will be somewhere in sphere 1 and in your own world, guaranteeing you can find it without waiting on other players.
+    Ensure that a critical item like Translator, Nomai Warp Codes, or Launch Codes will be somewhere in sphere 1
+    and in your own world, guaranteeing you can find it without waiting on other players.
 
     `any` will randomly select one of these items, but only one that's "relevant" given your other options.
     Launch Codes and Interstellar Warp Drive are always relevant.
