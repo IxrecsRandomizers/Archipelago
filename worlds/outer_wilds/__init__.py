@@ -135,6 +135,8 @@ class OuterWildsWorld(World):
                 self.options.enable_eh_mod.value,
                 self.options.enable_hs_mod.value,
             ], 1) # Solanum always counts
+            if self.options.required_friends.value == 999: # "max"
+                self.options.required_friends.value = max_friends
             if self.options.required_friends > max_friends:
                 raise OptionError(f'Incompatible options: required_friends is ({self.options.required_friends}), but the other options only make {max_friends} available')
 

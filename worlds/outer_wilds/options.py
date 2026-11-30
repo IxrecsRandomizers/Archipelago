@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from schema import Schema, And, Optional, Or
-from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, StartInventoryPool, Toggle, OptionCounter, OptionDict
+from schema import Schema, Optional, Or
+from Options import Choice, DefaultOnToggle, PerGameCommonOptions, Range, StartInventoryPool, Toggle, OptionCounter, \
+    OptionDict, NamedRange
 
 
 class Goal(Choice):
@@ -24,21 +25,24 @@ class Goal(Choice):
     option_song_of_the_universe = 6
 
 
-class RequiredFriends(Range):
+class RequiredFriends(NamedRange):
     """The number of "friends" you have to meet before reaching the Eye
     (not counting the five Hearthian travelers who always join you there).
     Only used with the `song_of_the_universe` goal option.
+
     Each enabled story mod adds a potential "friend," as does the DLC. Solanum is, of course, always enabled.
-    
     For example, setting this to `0` is the same as the `song_of_five` goal.
     Enabling the DLC, no story mods, and setting this to `1` is equivalent to the `song_of_six` goal.
-
     Enabling the DLC & all 8 story mods allows a maximum of 10 "friends."
+    Setting this to the string "max" instead of a number will automatically calculate the maximum friend count for all enabled content.
     """
     display_name = "Required Friends"
     range_start = 0
     range_end = 10
     default = 1
+    special_range_names = {
+        "max": 999
+    }
 
 
 class RandomizeCoordinates(DefaultOnToggle):
