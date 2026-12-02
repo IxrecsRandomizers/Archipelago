@@ -1465,6 +1465,7 @@ connections_data = [
 
     # Boundless Repository
     { "from": "BR - Upper Exit", "to": "BR - Root Node", "requires": [] }, # TODO: combat logic?
+    { "from": "BR - Root Node", "to": "BR - Upper Exit", "requires": [] }, # TODO: combat logic?
     { "from": "BR - Root Node", "to": "BR - Gauntlet Part 1 (Before Chest)", "requires": [] },
     {
         "from": "BR - Gauntlet Part 1 (Before Chest)", "to": "BR - Gauntlet Part 1 (After Chest)",
