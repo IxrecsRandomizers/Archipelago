@@ -2315,7 +2315,11 @@ connections_data = [
             { "item": "Tai-Chi Kick" }, # or else Ji's divinations are a softlock
             {
                 "option": "prevent_annoying_runbacks",
-                "true": [{ "item": "Mystic Nymph: Scout Mode" }],
+                "true": [{
+                    "option": "randomize_entrances",
+                    "true": [],
+                    "false": [{ "item": "Mystic Nymph: Scout Mode" }]
+                }],
                 "false": []
             }
         ]
