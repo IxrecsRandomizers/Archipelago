@@ -944,12 +944,20 @@ connections_data = [
     { "from": "W&OS - Root Node", "to": "W&OS - Right Exit", "requires": [ { "item": "Charged Strike" } ] }, # one-way dragon boat ride
     # Thunder Buster and Cloud Piercer S arrows do *not* work on the CS bell, it really has to be CS here
 
-    { "from": "W&OS - Left Exit", "to": "Yinglong Canal - Root Node", "requires": [],
+    # YC's bottom right exit is blocked by a door until you do the 2nd GH hack to drain W&OS's yellow water, or ER forces it open.
+    { "from": "W&OS - Left Exit", "to": "Yinglong Canal - Right Exit Forced Open By ER", "requires": [],
       "portal_name": "WOS_LEFT_PORTAL", "bow_hovers": 2 },
-    { "from": "Yinglong Canal - Root Node", "to": "W&OS - Left Exit", "requires": [
-        # YC's bottom right exit is blocked by a door until you do the 2nd GH hack to drain W&OS's yellow water
-        { "region": "Greenhouse - 3rd Waterfall Hack" }
-    ], "portal_name": "YC_RIGHT_PORTAL" },
+    { "from": "Yinglong Canal - Right Exit Forced Open By ER", "to": "Yinglong Canal - Root Node", "requires": [] },
+    {
+        "from": "Yinglong Canal - Root Node",
+        "to": "W&OS - Left Exit",
+        "requires": [{"anyOf": [
+            {"region": "Greenhouse - 3rd Waterfall Hack"},
+            {"region": "Yinglong Canal - Right Exit Forced Open By ER"},
+        ]}],
+        "portal_name": "YC_RIGHT_PORTAL",
+        "arrival_region": "Yinglong Canal - Right Exit Forced Open By ER"
+    },
 
     { "from": "W&OS - Right Exit", "to": "Agrarian Hall - Root Node", "requires": [], "portal_name": "WOS_RIGHT_PORTAL" },
     { "from": "Agrarian Hall - Root Node", "to": "W&OS - Right Exit", "requires": [], "portal_name": "AH_RIGHT_ELEVATOR" },
@@ -1715,10 +1723,19 @@ connections_data = [
         "medium_requires": [{ "item": "Trick - Break One-Way Barrier With Bow" }]
     },
 
-    { "from": "AM - Upper Right Exit", "to": "UC - Left Exit", "requires": [
-        { "item": "Abandoned Mines Access Token" }
-    ], "portal_name": "AM_RIGHT_PORTAL", "bow_hovers": 1 },
-    { "from": "UC - Left Exit", "to": "AM - Upper Right Exit", "requires": [], "portal_name": "UC_LEFT_PORTAL" },
+    { "from": "UC - Left Exit", "to": "AM - Upper Right Exit Forced Open By ER", "requires": [], "portal_name": "UC_LEFT_PORTAL" },
+    { "from": "AM - Upper Right Exit Forced Open By ER", "to": "AM - Upper Right Exit", "requires": [] },
+    {
+        "from": "AM - Upper Right Exit",
+        "to": "UC - Left Exit",
+        "requires": [{"anyOf": [
+            {"item": "Abandoned Mines Access Token"},
+            {"region": "AM - Upper Right Exit Forced Open By ER"},
+        ]}],
+        "portal_name": "AM_RIGHT_PORTAL",
+        "arrival_region": "AM - Upper Right Exit Forced Open By ER",
+        "bow_hovers": 1
+    },
 
     # Prison
     # Because Prison has a single-use entrance in the form of the Jiequan 1 fight and cutscene,

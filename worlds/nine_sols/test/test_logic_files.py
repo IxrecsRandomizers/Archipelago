@@ -53,6 +53,7 @@ connections_data_top_level_schema = Schema([
         Optional("one_way_target_name"): str,
         Optional("bow_hovers"): int,
         Optional("target_bow_hovers"): int,
+        Optional("arrival_region"): str,
     },
 ])
 
