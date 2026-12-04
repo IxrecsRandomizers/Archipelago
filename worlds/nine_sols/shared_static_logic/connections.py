@@ -2172,8 +2172,8 @@ connections_data = [
         { "item": "Mystic Nymph: Scout Mode" } # to release the spike ball
     ] },
 
-    { "from": "GoS (East) - Middle Exit", "to": "GoS (West) - Lower Right Exits", "requires": [], "portal_name": "GOSE_MIDDLE_PORTAL" },
-    { "from": "GoS (West) - Lower Right Exits", "to": "GoS (East) - Middle Exit", "requires": [
+    { "from": "GoS (East) - Middle Exit", "to": "GoS (West) - Lower Right Elevator", "requires": [], "portal_name": "GOSE_MIDDLE_PORTAL" },
+    { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (East) - Middle Exit", "requires": [
         { "region": "GoS (East) - Root Node" }, # a pillar blocks GOSW_MIDDLE_RIGHT_PORTAL until you trigger the GoSE spike ball
     ], "portal_name": "GOSW_MIDDLE_RIGHT_PORTAL" },
 
@@ -2183,8 +2183,8 @@ connections_data = [
 
     # Grotto of Scriptures (West)
     # First, the regions available "early", before completing enough of East Grotto to find the upper entrance
-    { "from": "GoS (West) - Lower Right Exits", "to": "GoS (West) - Cixing Arena", "requires": [] }, # fall
-    { "from": "GoS (West) - Cixing Arena", "to": "GoS (West) - Lower Right Exits", "requires": [
+    { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (West) - Cixing Arena", "requires": [] }, # fall
+    { "from": "GoS (West) - Cixing Arena", "to": "GoS (West) - Lower Right Elevator", "requires": [
         { "item": "Grapple" }, # to get out of the arena itself
         { "anyOf": [
             { "item": "Air Dash" }, # across the chasm to portal
@@ -2207,12 +2207,12 @@ connections_data = [
     ] },
     { "from": "GoS (West) - Cixing Arena Left Overlook", "to": "GoS (West) - Cixing Arena", "requires": [] }, # fall
     {
-        "from": "GoS (West) - Cixing Arena Left Overlook", "to": "GoS (West) - Lower Right Exits",
+        "from": "GoS (West) - Cixing Arena Left Overlook", "to": "GoS (West) - Lower Right Elevator",
         "medium_requires": [{ "item": "Trick - Bow Hover" }],
         "ls_requires": [{ "item": "Ledge Grab" }, { "item": "Cloud Leap" }] # CL setup into parry hover
     },
     {
-        "from": "GoS (West) - Lower Right Exits", "to": "GoS (West) - Cixing Arena Left Overlook",
+        "from": "GoS (West) - Lower Right Elevator", "to": "GoS (West) - Cixing Arena Left Overlook",
         "medium_requires": [{ "item": "Trick - Bow Hover" }],
         #parry hover above the arena
         "ls_requires": [{ "item": "Ledge Grab" }] # You can cross the chasm with t-dash + ledge grab and obtain ledge storage
@@ -2234,7 +2234,7 @@ connections_data = [
     },
     # You can also make it to the main rotational platforms area from this area with ledge storage triple jump
     {
-        "from": "GoS (West) - Lower Right Exits", "to": "GoS (West) - Lower Platform Rotation Button",
+        "from": "GoS (West) - Lower Right Elevator", "to": "GoS (West) - Lower Platform Rotation Button",
         # Drop from top platforms with ledge storage and t-dash below the rope platform to triple jump up
         "ls_requires": [{ "item": "Cloud Leap"}, {"item": "Ledge Grab"}]
     },
@@ -2269,7 +2269,7 @@ connections_data = [
         ]
     },
     { "from": "GoS (West) - Root Node", "to": "GoS (West) - Lower Platform Rotation Button", "requires": [] }, # fall and hold right
-    { "from": "GoS (West) - Lower Platform Rotation Button", "to": "GoS (West) - Lower Right Exits", "requires": [] }, # press button, fall, go right and open one-way door
+    { "from": "GoS (West) - Lower Platform Rotation Button", "to": "GoS (West) - Lower Right Elevator", "requires": [] }, # press button, fall, go right and open one-way door
     # This single region connection into SBR represents solving the rotating platforms puzzle
     {
         "from": "GoS (West) - Lower Platform Rotation Button", "to": "GoS (West) - Spike Ball Release",
@@ -2306,13 +2306,13 @@ connections_data = [
         { "item": "Mystic Nymph: Scout Mode" } # to open the one-way door
     ] },
     { "from": "GoS (West) - Above Western Cliffs", "to": "GoS (West) - Upper Left Exit", "requires": [] }, # one-way bridge hack
-    { "from": "GoS (West) - Root Node", "to": "GoS (West) - Lower Right Exits", "requires": [] }, # fall, press button for vertical green platforms, fall, one-way door
+    { "from": "GoS (West) - Root Node", "to": "GoS (West) - Lower Right Elevator", "requires": [] }, # fall, press button for vertical green platforms, fall, one-way door
 
-    { "from": "GoS (West) - Lower Right Exits", "to": "GoS (Entry) - Elevator", "requires": [],
+    { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (Entry) - Elevator", "requires": [],
       "portal_name": "GOSW_LOWER_RIGHT_ELEVATOR", "bow_hovers": 1 },
     # one-way elevator, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "GoS (Entry) - Elevator", "to": "GoS (West) - Lower Right Exits", "requires": [
-        { "region": "GoS (West) - Lower Right Exits" }
+    { "from": "GoS (Entry) - Elevator", "to": "GoS (West) - Lower Right Elevator", "requires": [
+        { "region": "GoS (West) - Lower Right Elevator" }
     ], "portal_name": "GOSY_UPPER_ELEVATOR", "bow_hovers": 1 },
 
     { "from": "GoS (West) - Lower Left Transporter", "to": "ED (Passages) - Lower Right Transporter", "requires": [],
