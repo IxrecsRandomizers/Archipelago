@@ -549,10 +549,10 @@ connections_data = [
             ],
             [ # skip nymph and cloud leap and land on the crate side at the end with:
                 {"item": "Wall Climb"}, {"item":"Air Dash"}, {"item": "Tai-Chi Kick"}, # and T-dash
-                {"anyOf": [ 
+                {"anyOf": [
                     [ # use swift runner to preserve momentum on the TCK target
-                        {"item":"Trick - Long Jump with Swift Runner"} 
-                    
+                        {"item":"Trick - Long Jump with Swift Runner"}
+
                     ],
                     [ # or use charged strike to gain the extra distance and reach the crate side
                         {"item": "Charged Strike"}
@@ -703,13 +703,13 @@ connections_data = [
     { "from": "PR (Central) - Building Right of Light Bridge", "to": "PR (Central) - Light Bridge", "requires": [] }, # one-way door
     { "from": "PR (Central) - Light Bridge", "to": "PR (Central) - Backup Control Room", "requires": [] }, # one-way fall
     { "from": "PR (Central) - Backup Control Room", "to": "PR (Central) - Light Bridge", "requires": [] }, # hacking to unlock door right of Backup Control Room
-    { "from": "PR (Central) - Left Transporter", "to": "PR (Central) - Chest Near Left Transporter", 
+    { "from": "PR (Central) - Left Transporter", "to": "PR (Central) - Chest Near Left Transporter",
      "requires": [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" }
-        ], 
+        ],
         "medium_requires": [ { "anyOf": [ #jump from edge of left transport platform with air dash, t-dash, and charged strike
              [ { "item": "Air Dash" }, { "item": "Charged Strike" }, { "item": "Ledge Grab" } ],
              [ { "item": "Cloud Leap" }, { "item": "Trick - Bow Hover" } ] #or hover from left transport platform and jump onto chest platform
-            ] } ] 
+            ] } ]
     },
     { "from": "PR (Central) - Chest Near Left Transporter", "to": "PR (Central) - Left Transporter", "requires": [] }, # fall
     { "from": "PR (Central) - Left Transporter", "to": "PR (Central) - Root Node", "requires": [] }, # one-way door
@@ -904,7 +904,7 @@ connections_data = [
         "requires": [ { "anyOf": [
             { "item": "Grapple" }, { "item": "Air Dash" }, { "item": "Cloud Leap" }
         ] } ],
-        "medium_requires": [ { "item": "Trick - Bow Hover" } ] 
+        "medium_requires": [ { "item": "Trick - Bow Hover" } ]
     },
     {
         "from": "W&OS - Center", "to": "W&OS - Pipeline Panel",
@@ -1010,7 +1010,7 @@ connections_data = [
     { "from": "Yinglong Canal - Egg Cave & Left Exit", "to": "Yinglong Canal - Above Egg Cave",
       "requires": [ { "item": "Cloud Leap" } ],
       "ls_requires": [ { "item": "Ledge Grab" }, { "item": "Trick - Bow Hover"}, { "item": "Air Dash"} ]
-      # obtain ledge storage then hover to the right below egg check, then vault over spikes and air dash, rest of climb is possible with vaults. 
+      # obtain ledge storage then hover to the right below egg check, then vault over spikes and air dash, rest of climb is possible with vaults.
     },
     { "from": "Yinglong Canal - Farmland Markings", "to": "Yinglong Canal - Ledges Above Root Node", "requires": [] }, # fall
     { "from": "Yinglong Canal - Farmland Markings", "to": "Yinglong Canal - Root Node", "requires": [] }, # fall
@@ -1702,22 +1702,22 @@ connections_data = [
     { "from": "AM - Bottom Right", "to": "AM - Tao Fruit", "requires": [ { "anyOf": [
         { "item": "Mystic Nymph: Scout Mode" } # to lower rope
     ] } ] },
-    { "from": "AM - Tao Fruit", "to": "AM - After Tao Fruit", 
+    { "from": "AM - Tao Fruit", "to": "AM - After Tao Fruit",
         "requires": [
             { "item": "Air Dash" },
             { "item": "Grapple" }
         ], # this is *possible* with CL (AND grapple) instead, but very annoying
-        "medium_requires": [ 
+        "medium_requires": [
              { "item": "Grapple" } # T-dash replaces air dash, you obtain qi from enemy in bottom right
-        ], 
-        "ls_requires": [ 
+        ],
+        "ls_requires": [
             # Wall slide up with CL then use CL, T-dash, air dash, and either CS or SR to skip the grapple line
-            { "item": "Air Dash" }, 
-            { "item": "Cloud Leap" }, 
-            { "item": "Ledge Grab" }, 
+            { "item": "Air Dash" },
+            { "item": "Cloud Leap" },
+            { "item": "Ledge Grab" },
             { "anyOf": [ { "item": "Charged Strike" }, { "item": "Trick - Long Jump with Swift Runner" } ] }
         ]
-    }, 
+    },
     {
         "from": "AM - Bottom Right", "to": "AM - After Tao Fruit",
         "medium_requires": [{ "item": "Trick - Break One-Way Barrier With Bow" }]
@@ -1842,7 +1842,7 @@ connections_data = [
     { "from": "Factory (MR) - Moving Platforms", "to": "Factory (MR) - Root Node", "requires": [] }, # fall farther
 
     # Factory (Production Area)
-    { "from": "Factory (PA) - Lower Left Elevator", "to": "Factory (PA) - Root Node", 
+    { "from": "Factory (PA) - Lower Left Elevator", "to": "Factory (PA) - Root Node",
       "requires": [ { "item": "Wall Climb" } ],
       "ls_requires": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" } ] # wall slide up the WC walls
     }, # AD setup can be used however it is 1 try as the only available ledge is too high to reach without CL
@@ -1922,7 +1922,7 @@ connections_data = [
         "ls_requires": [{ "item": "Ledge Grab" }, { "item": "Cloud Leap" }] # setup using ledge left of node
     },
     { "from": "Factory (PA) - Guard Production Station", "to": "Factory (PA) - Root Node", "requires": [] }, # one-way door
-    { "from": "Factory (PA) - Guard Production Station", "to": "Factory (PA) - Right Fire Zone & Wuqiang Arena", 
+    { "from": "Factory (PA) - Guard Production Station", "to": "Factory (PA) - Right Fire Zone & Wuqiang Arena",
         "requires": [
         { "item": "Mystic Nymph: Scout Mode" }, # to disable fire in the vents (one-way) to "sniper room"
         { "anyOf": [
@@ -2172,10 +2172,10 @@ connections_data = [
         { "item": "Mystic Nymph: Scout Mode" } # to release the spike ball
     ] },
 
-    { "from": "GoS (East) - Middle Exit", "to": "GoS (West) - Lower Right Elevator", "requires": [], "portal_name": "GOSE_MIDDLE_PORTAL" },
-    { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (East) - Middle Exit", "requires": [
-        { "region": "GoS (East) - Root Node" }, # a pillar blocks GOSW_MIDDLE_RIGHT_PORTAL until you trigger the GoSE spike ball
-    ], "portal_name": "GOSW_MIDDLE_RIGHT_PORTAL" },
+    { "from": "GoS (East) - Middle Exit", "to": "GoS (West) - Lower Right Exit Behind Pillar", "requires": [],
+      "portal_name": "GOSE_MIDDLE_PORTAL" },
+    { "from": "GoS (West) - Lower Right Exit Behind Pillar", "to": "GoS (East) - Middle Exit", "requires": [],
+      "portal_name": "GOSW_MIDDLE_RIGHT_PORTAL" },
 
     { "from": "GoS (East) - Upper Exit", "to": "GoS (West) - Upper Right Exit", "requires": [],
       "portal_name": "GOSE_UPPER_PORTAL", "bow_hovers": 1 },
@@ -2183,6 +2183,13 @@ connections_data = [
 
     # Grotto of Scriptures (West)
     # First, the regions available "early", before completing enough of East Grotto to find the upper entrance
+    # A pillar blocks GOSW_MIDDLE_RIGHT_PORTAL until you trigger the GoSE spike ball
+    {"from": "GoS (West) - Lower Right Exit Behind Pillar", "to": "GoS (West) - Lower Right Elevator", "requires": [
+        {"region": "GoS (East) - Root Node"},
+    ]},
+    {"from": "GoS (West) - Lower Right Elevator", "to": "GoS (West) - Lower Right Exit Behind Pillar", "requires": [
+        {"region": "GoS (East) - Root Node"},
+    ]},
     { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (West) - Cixing Arena", "requires": [] }, # fall
     { "from": "GoS (West) - Cixing Arena", "to": "GoS (West) - Lower Right Elevator", "requires": [
         { "item": "Grapple" }, # to get out of the arena itself
@@ -2216,7 +2223,7 @@ connections_data = [
         "medium_requires": [{ "item": "Trick - Bow Hover" }],
         #parry hover above the arena
         "ls_requires": [{ "item": "Ledge Grab" }] # You can cross the chasm with t-dash + ledge grab and obtain ledge storage
-                        
+
     },
     # And since these are also simple and isolated, we'll do the Lear's grave stuff next
     { "from": "GoS (West) - Cixing Arena", "to": "GoS (West) - Lear's Lecture Hall", "requires": [
@@ -2255,8 +2262,8 @@ connections_data = [
     { "from": "GoS (West) - Upper Right Exit", "to": "GoS (West) - Lower Platform Rotation Button", "requires": [
        { "region": "GoS (West) - Survived Spike Ball Chase" } # climb up rope after chase, take portal on the right, fall down
     ] },
-    { 
-        "from": "GoS (West) - Lower Platform Rotation Button", "to": "GoS (West) - Upper Right Exit", 
+    {
+        "from": "GoS (West) - Lower Platform Rotation Button", "to": "GoS (West) - Upper Right Exit",
         "requires": [
             # rotate platforms to vertical
             { "item": "Wall Climb" } # climb up the platform / green wall on the right
@@ -2598,10 +2605,10 @@ connections_data = [
                 { "item": "Tai-Chi Kick" }, # T-Dash let's you reach the TCK switch instead of vanilla requirements
                 # several options of skipping TCK
                 { "item": "Trick - Bow Hover" },
-                [ { "item": "Cloud Leap" }, { "item": "Air Dash" }, 
+                [ { "item": "Cloud Leap" }, { "item": "Air Dash" },
                     { "anyOf": [ { "item": "Trick - Long Jump with Swift Runner" }, { "item": "Charged Strike" } ] }
                 # we can't require T-Dash for TCK-less methods due to there being no replenishable Qi source nearby without TCK
-                ] 
+                ]
             ] }
         ]
     },
@@ -2670,7 +2677,7 @@ connections_data = [
     {
         "from": "ED (Passages) - Left Pink Pool", "to": "ED (Passages) - Statue In Left Chasm",
         "ls_requires": [ #parry hover to reach the statue from the pool
-            { "item": "Ledge Grab" }, 
+            { "item": "Ledge Grab" },
             { "item": "Cloud Leap"}, # to obtain ledge storage from left side of pink pool
             { "item": "Air Dash" } # to dash past the waterfall on right side of pink pool
 
@@ -2845,9 +2852,9 @@ connections_data = [
         "from": "ED (Sanctum) - Outside Nobility Hall", "to": "ED (Sanctum) - Monitoring Panel",
         "requires": [
             { "anyOf": [
-                [ 
+                [
                     { "item": "Mystic Nymph: Scout Mode" },
-                    { "anyOf": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" }, { "item": "Air Dash" } ] } 
+                    { "anyOf": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" }, { "item": "Air Dash" } ] }
                 ],
                 # or we can bypass the shortcut door by going around the long way
                 # this is doable on vanilla logic but is most likely only ever relevant on ls logic
@@ -3101,3 +3108,4 @@ connections_data = [
         "requires": [ { "item": "Unbounded Counter" } ]
     }
 ]
+
