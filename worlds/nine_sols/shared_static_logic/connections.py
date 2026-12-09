@@ -1990,9 +1990,7 @@ connections_data = [
 
     { "from": "Lieguan Arena", "to": "Galactic Dock - Left Exit", "requires": [], "portal_name": "PBV_EAST_RIGHT_PORTAL" }, # TODO: combat logic?
     # one-way connection, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "Galactic Dock - Left Exit", "to": "Lieguan Arena", "requires": [
-        { "region": "Lieguan Arena" }
-    ], "portal_name": "GD_LEFT_PORTAL" },
+    { "from": "Galactic Dock - Left Exit", "to": "Lieguan Arena", "requires": [], "portal_name": "GD_LEFT_PORTAL" },
 
     # Galactic Dock
     { "from": "Galactic Dock - Left Exit", "to": "Galactic Dock - Root Node & Right Exit", "requires": [] }, # one-way door
