@@ -1814,9 +1814,10 @@ connections_data = [
         ]
     }]},
 
-    {"from": "Prison - Lower Left Cells", "to": "Prison - Bottom Level Left Side", "requires": []},  # fall
+    {"from": "Prison - Lower Left Cells", "to": "Prison - Bottom Level Left Side", "requires": []}, # fall
+    {"from": "Prison - Second Level", "to": "Prison - Lower Left Cells", "requires": []}, # single jump and fall
     {"from": "Prison - Second Level", "to": "Prison - Bottom Level Left Side", "requires": []}, # shortcut rope
-    {"from": "Prison - Second Level", "to": "Prison - Bottom Level Right Side", "requires": []},  # shortcut rope
+    {"from": "Prison - Second Level", "to": "Prison - Bottom Level Right Side", "requires": []}, # shortcut rope
 
     {"from": "Prison - Second Level", "to": "Prison - Root Node", "requires": [{ "anyOf": [
         {"item": "Mystic Nymph: Scout Mode"}, # the intended one-way nymph door
