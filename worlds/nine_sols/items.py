@@ -50,7 +50,7 @@ item_name_groups = {
     "progression": prog_items,
     "useful": set(entry["name"] for entry in items_data if entry["type"] == "useful"),
     "filler": set(entry["name"] for entry in items_data if entry["type"] == "filler"),
-    # "trap": set(entry["name"] for entry in items_data if entry["type"] == "trap"),
+    "trap": set(entry["name"] for entry in items_data if entry["type"] == "trap"),
 
     "Sol Seals": set(entry["name"] for entry in items_data if entry["name"].startswith("Seal of ")),
     "Jades": jade_items,
@@ -160,7 +160,9 @@ def create_items(world: "NineSolsWorld") -> None:
         elif classification == ItemClassification.filler:
             if name not in repeatable_filler_weights:
                 unique_filler.append(create_item(world, name))
-        elif classification != ItemClassification.trap:
+        elif classification == ItemClassification.trap:
+            pass # TODO
+        else:
             count = item.count
             if isinstance(count, dict):
                 if "option" in count:
