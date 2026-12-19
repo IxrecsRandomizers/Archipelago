@@ -1724,6 +1724,27 @@ connections_data = [
         "from": "AM - Bottom Right", "to": "AM - After Tao Fruit",
         "medium_requires": [{ "item": "Trick - Break One-Way Barrier With Bow" }]
     },
+    {
+        "from": "AM - After Tao Fruit", "to": "AM - Tao Fruit",
+        "requires": [
+            { "item": "Grapple" }, # Take the Zipline backwards
+            { "anyOf": [ { "item": "Air Dash" }, { "item": "Cloud Leap" } ] } # and then Dash or jump through the spikes
+        ],
+        "medium_requires": [
+            { "anyOf": [
+                { "item": "Trick - Bow Hover" },  # Bow Hover past the Zipline and then T-Dash (or CS)
+                [ { "item": "Grapple" }, { "item": "Charged Strike" } ] # Or replace AD or CL with CS after taking the Zipline
+            ] },
+        ],
+        "ls_requires": [
+            { "item": "Ledge Grab" }, # Parry Hover replaces Bow Hover/Grapple
+            { "anyOf": [
+                { "item": "Air Dash" }, # then we need either of these two because T-Dash setup for LS leaves us without Qi
+                { "item": "Cloud Leap" }, # and either of these being required to pass the spikes can also do LS setup
+                { "item": "Charged Strike" } # this variation is a little more tight than the above but still very feasible
+            ] }
+        ]
+    },
 
     { "from": "UC - Left Exit", "to": "AM - Upper Right Exit Forced Open By ER", "requires": [], "portal_name": "UC_LEFT_PORTAL" },
     { "from": "AM - Upper Right Exit Forced Open By ER", "to": "AM - Upper Right Exit", "requires": [] },
