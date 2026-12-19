@@ -2030,6 +2030,8 @@ connections_data = [
         ] } ],
         "medium_requires": [{ "item": "Tai-Chi Kick" }] # for qi for a T-dash
     },
+    { "from": "Factory (PA) - Upper Left Fire Zone & Pharmacy", "to": "Factory (PA) - Lower Left Fire Zone Platforms", "requires": [] },  # fall
+    { "from": "Factory (PA) - Lower Left Fire Zone Platforms", "to": "Factory (PA) - Lower Left Fire Zone", "requires": [] },  # fall
     { "from": "Factory (PA) - Upper Left Fire Zone & Pharmacy", "to": "Factory (PA) - Pharmacy Interior", "requires": [
         { "region": "Factory (PA) - Hacked Statue in Left Building" },
         { "item": "Unbounded Counter" } # AND hacking is all you need for the fire zone statue
