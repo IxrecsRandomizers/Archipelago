@@ -1535,10 +1535,12 @@ connections_data = [
         "medium_requires": [{ "item": "Trick - Bow Hover" }, { "item": "Cloud Leap" }],
         "ls_requires": [{ "item": "Ledge Grab" }, { "item": "Cloud Leap" }] # parry hover
     },
-    { "from": "AM - Under Left Exit Rope", "to": "AM - Left Exit", "requires": [
-        { "item": "Mystic Nymph: Scout Mode" }, # for lights?
-        { "item": "Grapple" } # for slider
-    ] },
+    {
+        "from": "AM - Under Left Exit Rope", "to": "AM - Left Exit",
+        "requires": [{ "item": "Grapple" }], # for slider
+        "medium_requires": [{"item": "Trick - Bow Hover"}] # this side is slightly higher so no need for CL
+        # but this side has no ledge for ledge storage
+    },
     {
         "from": "AM - Under Left Exit Rope", "to": "AM - Spinner Above Left Exit",
         "requires": [
