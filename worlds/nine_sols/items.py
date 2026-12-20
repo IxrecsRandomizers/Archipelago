@@ -191,60 +191,42 @@ def create_items(world: "NineSolsWorld") -> None:
         for item_name in world.node_items:
             prog_and_useful_items.append(create_item(world, item_name))
 
-    # unique_filler_with_traps = unique_filler
-
-    # replace some unique filler items with trap items, depending on trap settings
-    # TODO: uncomment this after we have trap items and options
-    # trap_weights = options.trap_type_weights
-    # trap_chance = (options.trap_chance / 100)
-    # filler_chance = 1 - trap_chance
-    # apply_trap_items = options.trap_chance > 0 and any(v > 0 for v in options.trap_type_weights.values())
-    # if apply_trap_items:
-    #     trap_weights_sum = sum(trap_weights.values())
-    #     trap_overwrites = random.choices(
-    #         population=[None] + list(trap_weights.keys()),
-    #         weights=[filler_chance] + list((w / trap_weights_sum) * trap_chance for w in trap_weights.values()),
-    #         k=len(unique_filler)
-    #     )
-    #     for i in range(0, len(unique_filler)):
-    #         trap_overwrite = trap_overwrites[i]
-    #         if trap_overwrite is not None:
-    #             unique_filler_with_traps[i] = create_item(player, trap_overwrite)
-
     # add enough "repeatable"/non-unique filler items (and/or traps) to make item count equal location count
-    # here we use the term "junk" to mean "filler or trap items"
     unique_item_count = len(prog_and_useful_items) + len(unique_filler)
     unfilled_location_count = len(multiworld.get_unfilled_locations(player))
     assert unfilled_location_count > unique_item_count
     repeatable_filler_needed = unfilled_location_count - unique_item_count
-    junk_names = list(repeatable_filler_weights.keys())
-    junk_weights = list(repeatable_filler_weights.values())
+    repeatable_filler_names = list(repeatable_filler_weights.keys())
 
     filler_weights_sum = sum(repeatable_filler_weights.values())
-    normalized_filler_weights = list((w / filler_weights_sum) for w in junk_weights)
-    repeatable_filler_names = random.choices(
-        population=junk_names,
+    normalized_filler_weights = list((w / filler_weights_sum) for w in repeatable_filler_weights.values())
+    repeatable_filler_name_pool = random.choices(
+        population=repeatable_filler_names,
         weights=normalized_filler_weights,
         k=repeatable_filler_needed
     )
-    repeatable_filler_items = list(create_item(world, name) for name in repeatable_filler_names)
+    repeatable_filler_pool = list(create_item(world, name) for name in repeatable_filler_name_pool)
 
-    # if apply_trap_items:
-    #     filler_weights_sum = sum(repeatable_filler_weights.values())
-    #     normalized_filler_weights = list((w / filler_weights_sum) * filler_chance
-    #                                      for w in repeatable_filler_weights.values())
-    #     trap_weights_sum = sum(trap_weights.values())
-    #     normalized_trap_weights = list((w / trap_weights_sum) * trap_chance for w in trap_weights.values())
-    #     junk_names += list(trap_weights.keys())
-    #     junk_weights = normalized_filler_weights + normalized_trap_weights
-    # repeatable_filler_names_with_traps = random.choices(
-    #     population=junk_names,
-    #     weights=junk_weights,
-    #     k=repeatable_filler_needed
-    # )
-    # repeatable_filler_with_traps = list(create_item(player, name) for name in repeatable_filler_names_with_traps)
+    # here we use the term "junk" to mean "filler or trap items"
+    junk_pool = unique_filler + repeatable_filler_pool
 
-    pool = prog_and_useful_items + unique_filler + repeatable_filler_items
+    if options.trap_rate.value > 0:
+        trap_item_count = round(options.trap_rate.value / 100 * len(junk_pool))
+        trap_item_names = list(item_name_groups["trap"])
+        trap_item_weights = options.trap_type_weights.value
+        for n in trap_item_names:
+            if n not in trap_item_weights:
+                trap_item_weights[n] = 0
+
+        trap_name_pool = random.choices(population=trap_item_names, weights=list(trap_item_weights.values()), k=trap_item_count)
+
+        # Database entries are most of the completely useless filler items, so we want them to be replaced with traps first
+        junk_pool.sort(key = lambda filler_item: not filler_item.name.startswith("(Database) "))
+
+        for idx, name in enumerate(trap_name_pool):
+            junk_pool[idx] = create_item(world, name) # overwrite the first N filler items with traps
+
+    pool = prog_and_useful_items + junk_pool
     multiworld.itempool += pool
 
     # handle restrictive starts by setting early items
