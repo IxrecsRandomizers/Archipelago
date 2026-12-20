@@ -248,14 +248,14 @@ def create_items(world: "NineSolsWorld") -> None:
     multiworld.itempool += pool
 
     # handle restrictive starts by setting early items
-    if options.first_root_node == FirstRootNode.option_apeman_facility_monitoring:
+    if options.first_root_node.value == FirstRootNode.option_apeman_facility_monitoring:
         if options.shuffle_wall_climb.value:
             multiworld.local_early_items[player]["Wall Climb"] = 1
-    if options.first_root_node == FirstRootNode.option_galactic_dock:
+    if options.first_root_node.value == FirstRootNode.option_galactic_dock:
         # from GD you can only go to CH, and CH has two other single-item exits:
         early_item = random.choice(["Mystic Nymph: Scout Mode", "Tai-Chi Kick"])
         multiworld.local_early_items[player][early_item] = 1
-    if options.first_root_node == FirstRootNode.option_yinglong_canal:
+    if options.first_root_node.value == FirstRootNode.option_yinglong_canal:
         if options.shuffle_ledge_grab.value:
             multiworld.local_early_items[player]["Ledge Grab"] = 1
         if options.shuffle_grapple.value:
@@ -263,20 +263,20 @@ def create_items(world: "NineSolsWorld") -> None:
                 pass  # since there's no "local_sphere_2_items", this has to be handled above when Grapple is created
             else:
                 multiworld.local_early_items[player]["Grapple"] = 1
-    if options.first_root_node == FirstRootNode.option_central_transport_hub:
+    if options.first_root_node.value == FirstRootNode.option_central_transport_hub:
         # the only non-dead end from CTH node is across the TCK tutorial pit, and TCK is its only single-item solution
         multiworld.local_early_items[player]["Tai-Chi Kick"] = 1
-    if options.first_root_node == FirstRootNode.option_factory_underground:
+    if options.first_root_node.value == FirstRootNode.option_factory_underground:
         # Either go left with AD, or right with AD OR CL. Going down is a dead end and going up needs multiple items.
         early_item = random.choice(["Air Dash", "Cloud Leap"])
         multiworld.local_early_items[player][early_item] = 1
-    if options.first_root_node == FirstRootNode.option_inner_warehouse:
+    if options.first_root_node.value == FirstRootNode.option_inner_warehouse:
         # Riding crates is the only way to progress from IW node.
         multiworld.local_early_items[player]["Wall Climb"] = 1
         # The last jump to upper IW needs a movement item
         second_early_item = random.choice(["Cloud Leap", "Air Dash", "Ledge Grab"])
         multiworld.local_early_items[player][second_early_item] = 1
-    if options.first_root_node == FirstRootNode.option_power_reservoir_west:
+    if options.first_root_node.value == FirstRootNode.option_power_reservoir_west:
         # PRW itself needs multiple items to progress, but you can go to AFD and use any of these movement items.
         early_item = random.choice(["Cloud Leap", "Air Dash", "Tai-Chi Kick"])
         multiworld.local_early_items[player][early_item] = 1
