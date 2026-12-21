@@ -210,15 +210,17 @@ def create_items(world: "NineSolsWorld") -> None:
     # here we use the term "junk" to mean "filler or trap items"
     junk_pool = unique_filler + repeatable_filler_pool
 
-    if options.trap_rate.value > 0:
+    weights_option = options.trap_type_weights.value
+    if options.trap_rate.value > 0 and sum(weights_option.values()) > 0:
         trap_item_count = round(options.trap_rate.value / 100 * len(junk_pool))
         trap_item_names = list(item_name_groups["trap"])
-        trap_item_weights = options.trap_type_weights.value
-        for n in trap_item_names:
-            if n not in trap_item_weights:
-                trap_item_weights[n] = 0
+        trap_item_weights = []
+        for name in trap_item_names:
+            if name not in weights_option:
+                weights_option[name] = 0
+            trap_item_weights.append(weights_option[name])
 
-        trap_name_pool = random.choices(population=trap_item_names, weights=list(trap_item_weights.values()), k=trap_item_count)
+        trap_name_pool = random.choices(population=trap_item_names, weights=trap_item_weights, k=trap_item_count)
 
         # Database entries are most of the completely useless filler items, so we want them to be replaced with traps first
         junk_pool.sort(key = lambda filler_item: not filler_item.name.startswith("(Database) "))
