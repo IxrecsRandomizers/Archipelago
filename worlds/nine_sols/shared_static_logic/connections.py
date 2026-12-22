@@ -346,8 +346,14 @@ connections_data = [
     { "from": "LYR - Left Exit", "to": "Central Hall - Upper Right Exit", "requires": [],
       "portal_name": "LYR_LEFT_PORTAL", "bow_hovers": 1 },
 
-    { "from": "Central Hall - Lower Right Exit", "to": "CTH - Upper Left Exit", "requires": [], "portal_name": "CH_LOWER_RIGHT_PORTAL" },
-    { "from": "CTH - Upper Left Exit", "to": "Central Hall - Lower Right Exit", "requires": [], "portal_name": "CTH_UPPER_LEFT_PORTAL" },
+    { "from": "Central Hall - Lower Right Exit", "to": "CTH - Entering Through Upper Left Portal", "requires": [], "portal_name": "CH_LOWER_RIGHT_PORTAL" },
+    { "from": "CTH - Entering Through Upper Left Portal", "to": "CTH - Upper Left Exit", "requires": [] },
+    {
+        "from": "CTH - Upper Left Exit", "to": "Central Hall - Lower Right Exit",
+        "requires": [],
+        "portal_name": "CTH_UPPER_LEFT_PORTAL",
+        "arrival_region": "CTH - Entering Through Upper Left Portal"
+    },
 
     { "from": "Central Hall - Left", "to": "Cortex Center - Right Exit", "requires": [], "portal_name": "CH_UPPER_LEFT_PORTAL" },
     { "from": "Cortex Center - Right Exit", "to": "Central Hall - Left", "requires": [], "portal_name": "CC_RIGHT_PORTAL" },
@@ -499,7 +505,10 @@ connections_data = [
 
     # Central Transport Hub
     { "from": "CTH - Upper Left Exit", "to": "CTH - Bottom of Large Shaft", "requires": [] }, # elevator combat gauntlet
-    { "from": "CTH - Upper Left Exit", "to": "CTH - Elevator Shaft Alcove", "requires": [] }, # elevator combat gauntlet (or coming back and falling)
+    { # we have to use the special arrival_region here to rule out arriving in CTH some other way then taking the elevator up
+        "from": "CTH - Entering Through Upper Left Portal", "to": "CTH - Elevator Shaft Alcove",
+        "requires": [] # during the initial elevator combat gauntlet, or come back later and simply fall down the shaft
+    },
     { "from": "CTH - Bottom of Large Shaft", "to": "CTH - Upper Left Exit", "requires": [] }, # take elevator up
     {
         "from": "CTH - Bottom of Large Shaft", "to": "CTH - Elevator Shaft Alcove",
