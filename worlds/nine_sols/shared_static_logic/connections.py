@@ -671,6 +671,7 @@ connections_data = [
         { "item": "Grapple" }, { "item": "Cloud Leap" } # one-way hacking door, then this jump
     ] } ] },
     { "from": "PR (East) - Upper Left", "to": "PR (East) - Left Transporter", "requires": [] }, # one-way hacking elevator
+    { "from": "PR (East) - Left Transporter", "to": "PR (East) - Root Node", "requires": [] }, # one-way door
     { "from": "PR (East) - Left Transporter", "to": "PR (East) - Jiaoduan Arena", "requires": [
         { "item": "Mystic Nymph: Scout Mode" } # for laser barrier
     ] },
